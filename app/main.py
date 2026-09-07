@@ -248,7 +248,15 @@ with st.sidebar:
     st.write("PostgreSQL")
     st.write("pgvector")
     st.write("HuggingFace Embeddings")
-    st.write("OpenAI")
+
+    st.divider()
+
+    st.subheader("Modelo de lenguaje")
+
+    modelo_seleccionado = st.selectbox(
+        "Selecciona el modelo",
+        ["ollama", "openai", "deepseek"]
+    )
 
     st.divider()
 
@@ -260,7 +268,6 @@ with st.sidebar:
         "documentos hidrogeológicos y generar "
         "respuestas basadas en el contexto recuperado."
     )
-
 
 # ============================================================
 # INICIALIZACIÓN DEL RAG
