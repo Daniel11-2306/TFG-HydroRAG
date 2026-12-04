@@ -276,22 +276,29 @@ with st.sidebar:
 
 @st.cache_resource
 def inicializar_rag():
+    from sqlalchemy import create_engine, text
+    from rag.vectorstore import crear_vectorstore, obtener_conexion
+    
+    vectorstore = crear_vectorstore([])
+    engine = create_engine(obtener_conexion())
+    
+    with engine.connect() as conn:
+        n_chunks = conn.execute(text("""
+            SELECT COUNT(*) FROM langchain_pg_embedding
+            WHERE collection_id = (SELECT uuid FROM langchain_pg_collection WHERE name = 'hydrorag_chunk500')
+        """)).scalar() or 0
+        
+        n_docs = conn.execute(text("""
+            SELECT COUNT(DISTINCT cmetadata->>'source') FROM langchain_pg_embedding
+            WHERE collection_id = (SELECT uuid FROM langchain_pg_collection WHERE name = 'hydrorag_chunk500')
+        """)).scalar() or 0
+        
+        n_pags = conn.execute(text("""
+            SELECT COUNT(DISTINCT (cmetadata->>'source', cmetadata->>'page')) FROM langchain_pg_embedding
+            WHERE collection_id = (SELECT uuid FROM langchain_pg_collection WHERE name = 'hydrorag_chunk500')
+        """)).scalar() or 0
 
-    documentos, numero_documentos = cargar_documentos()
-
-    chunks = dividir_documentos(documentos)
-
-    vectorstore = crear_vectorstore(chunks)
-
-    numero_paginas = len(documentos)
-    numero_chunks = len(chunks)
-
-    return (
-        vectorstore,
-        numero_documentos,
-        numero_paginas,
-        numero_chunks
-    )
+    return (vectorstore, n_docs, n_pags, n_chunks)
 
 
 with st.spinner("Inicializando HydroRAG..."):

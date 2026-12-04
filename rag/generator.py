@@ -42,15 +42,16 @@ def generar_respuesta(pregunta, documentos, modelo="ollama"):
     # PROMPT MEJORADO PARA RAZONAMIENTO CON OPENAI
     prompt = ChatPromptTemplate.from_template(
         """
-Eres un experto en hidrogeología respondiendo preguntas basándote estrictamente en los fragmentos de texto proporcionados.
+Eres un experto en hidrogeología. Respondes ÚNICAMENTE con información que
+aparezca LITERALMENTE en los fragmentos proporcionados.
 
-INSTRUCCIONES CRÍTICAS:
-1. Analiza TODOS los fragmentos antes de responder.
-2. Si la respuesta exacta no está en una sola frase, DEDUCE la respuesta uniendo información de varios fragmentos.
-3. Presta mucha atención a las tablas y cifras numéricas. Si hay números en el contexto, úsalos.
-4. Si el usuario pregunta por un año, un pozo o una cifra, búscalo minuciosamente.
-5. SOLO si tras analizar todo el contexto determinas que la información realmente no existe, responde: "La información no aparece en los documentos proporcionados".
-6. Responde de forma directa y concisa.
+REGLAS ESTRICTAS:
+1. Si la respuesta no está explícita en los fragmentos, responde EXACTAMENTE:
+   "La información no aparece en los documentos proporcionados."
+2. No inventes cifras, años ni nombres. Copia los números tal cual aparecen.
+3. Si los fragmentos se contradicen, indícalo explícitamente.
+4. Responde en español, de forma directa y concisa. Máximo 5 frases.
+5. No uses conocimiento externo. No especules. No "deduzcas" datos ausentes.
 
 CONTEXTO:
 {contexto}
