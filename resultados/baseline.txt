@@ -1,0 +1,162 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7926.12it/s]
+
+=== 15 FRAGMENTOS MÁS CERCANOS ===
+
+1. Distancia: 0.4118
+Página: 131
+Fuente: data\documents\Lixiviados de desechos municipales y contaminación acuífera. El caso de Mérida, México.pdf
+Texto: que necesitan ser tratados para evitar la contaminación 
+del manto freático el cual, por las características 
+hidrogeológicas de la región, es muy vulnerable a la 
+contaminación debido a que el suelo está conformado 
+de rocas calcáreas, lo que da lugar a fracturas y fisuras 
+haciéndolo altamente permeable; el nivel freático del 
+acuífero se encuent
+
+2. Distancia: 0.4172
+Página: 17
+Fuente: data\documents\Riesgo urbano por ascenso freático. Modelación probabilística e implicaciones sobre planificación territorial, Mérida, México.pdf
+Texto: Anual (que es lo que indica la tendencia lineal), sino que también las fluctuaciones cíclicas serán de mayor 
+magnitud.
+Por otra parte, el análisis probabilístico de la elevación máxima del acuífero indica que, bajo las 
+condiciones climáticas de los últimos 38 años, la probabilidad de excedencia por encima del registro más alto 
+de la carga hidráu
+
+3. Distancia: 0.4185
+Página: 28
+Fuente: data\documents\Evaluación de la viabilidad de los sistemas adaptativos de infiltración hídrica como estrategia para mitigar la sobreexplotación del acuífero Valle de León.pdf
+Texto: lo que posiblemente sea una de las principales causas de la proliferación de las 
+grandes obras hidráulicas en México y muchos otros países, así como del estado 
+crítico de los recursos hídricos, resulta pertinente ab ordar el hecho de que, a los 
+megaproyectos hidráulicos como grandes presas  y trasvases, se les ha asociado con 
+graves impactos ne
+
+4. Distancia: 0.4237
+Página: 58
+Fuente: data\documents\Evaluación de la viabilidad de los sistemas adaptativos de infiltración hídrica como estrategia para mitigar la sobreexplotación del acuífero Valle de León.pdf
+Texto: ese mismo año se toma la primera acción; sentando con ello las bases de la estrategia 
+de gestión hídrica que adoptará desde entonces la ciudad; SAPAL adquiere derechos 
+de extracción del acuífero La Muralla, en el municipio de Romita, y construye un 
+acueducto con 19 pozos que aportarían 60 litros por segundo al municipio de León y 
+que sería fina
+
+5. Distancia: 0.4249
+Página: 121
+Fuente: data\documents\Evaluación de la viabilidad de los sistemas adaptativos de infiltración hídrica como estrategia para mitigar la sobreexplotación del acuífero Valle de León.pdf
+Texto: 121 
+ 
+ 
+Figura 20. Capa temática de litología del AVL. Elaboración propia.  
+ 
+ 
+Geomorfología  
+ 
+Se identifican tres paisajes geomorfológicos predominantes ( Figura 2 1): la Unidad 
+Sierra de Guanajuato, muy abrupta, con alto índice de escurrimiento, y una infiltración 
+restringida; la Unidad Altos de Jalisco, representada por un conjunto de lom
+
+6. Distancia: 0.4256
+Página: 11
+Fuente: data\documents\Evaluación de la vulnerabilidad futura de los acuíferos de México ante el cambio climático.pdf
+Texto: Fuente: elaboración propia 
+Esta prueba facilita el análisis de las tendencias en series temporales climatológicas, ya que, 
+a diferencia de las pruebas paramétricas, resulta menos sensible a la presencia de valores 
+atípicos. Esto se debe a que se fundamenta en los rangos de los datos y no en su 
+distribución, lo que le otorga mayor robustez estad
+
+7. Distancia: 0.4328
+Página: 5
+Fuente: data\documents\Redes de política y diseño de estrategias para superar la crisis del agua. Los casos de los acuíferos del Valle de León, Guanajuato, y del Valle de Aguascalientes (México).pdf
+Texto: en 2000. Respecto a los nombramientos de los encargados de esta 
+dependencia a nivel estatal, primero se dió un periodo de conti-
+nuidad de un cuerpo de ingenieros durante los gobiernos estata-
+les encabezados por el Partido Revolucionario Institucional entre 
+1986 y 1998, rompiéndose con los gobiernos de alternancia enca-
+bezados por el Partido Ac
+
+8. Distancia: 0.4471
+Página: 138
+Fuente: data\documents\Evaluación de la viabilidad de los sistemas adaptativos de infiltración hídrica como estrategia para mitigar la sobreexplotación del acuífero Valle de León.pdf
+Texto: noroccidental, correspondiente a la región de Los Altos de Jalisco. No obstante, se 
+observan discrepancias con el mapa elaborado por la CEAG  (2018). Si bien ambos 
+estudios coinciden en identificar un bajo potencial de recarga en la Sierra de 
+Guanajuato, el mapa de la CEAG asigna una aptitud baja en la zona del valle de León, 
+moderada a la regi
+
+9. Distancia: 0.4477
+Página: 6
+Fuente: data\documents\Riesgo urbano por ascenso freático. Modelación probabilística e implicaciones sobre planificación territorial, Mérida, México.pdf
+Texto: y regresión probabilística. El análisis se enfoca en la estadística de extremos aplicada al calado y velocidad 
+de inundación, lo que permite una caracterización más precisa del riesgo.  Un estudio realizado por Reygadas 
+Langarica (2012) en Morelia, Michoacán, México, ofrece una integración ejemplar del marco conceptual con 
+herramientas empíricas
+
+10. Distancia: 0.4478
+Página: 4
+Fuente: data\documents\Redes de política y diseño de estrategias para superar la crisis del agua. Los casos de los acuíferos del Valle de León, Guanajuato, y del Valle de Aguascalientes (México).pdf
+Texto: neación hídrica a través del Consejo Estatal Hidráulico (CEH). La 
+idea era tener los propios instrumentos para generar información 
+a partir de la modelación y el monitoreo, con la posibilidad de 
+generar propuestas para el mantenimiento y distribución del agua 
+ 10 Maganda, 2003, 398.
+ 11 El acrónimo COTAS se aplica tanto para los Consejos de Agu
+
+11. Distancia: 0.4517
+Página: 11
+Fuente: data\documents\Redes de política y diseño de estrategias para superar la crisis del agua. Los casos de los acuíferos del Valle de León, Guanajuato, y del Valle de Aguascalientes (México).pdf
+Texto: cionales logren consolidar en el futuro un conjunto de reglas del 
+juego que conﬁ guren un sector agua más inclusivo en términos de 
+participación social y traten de incluir un proceso de toma de de-
+cisiones que incida integralmente en las estrategias de desarrollo 
+local, tendrá más oportunidades de encontrar soluciones eﬁ caces 
+a la crisis del 
+
+12. Distancia: 0.4518
+Página: 9
+Fuente: data\documents\Redes de política y diseño de estrategias para superar la crisis del agua. Los casos de los acuíferos del Valle de León, Guanajuato, y del Valle de Aguascalientes (México).pdf
+Texto: Saneamiento de Guanajuato. Se crea un 
+sistema de planeación hídrica estatal y 
+de participación social con los COTAS y 
+el CEH.
+Se formaliza en la LAEG del 2000 una 
+básica orientación hacia la GIRH a 
+través del sistema estatal de planeación 
+hídrica y la participación social a través 
+de los COTAS y el Consejo Estatal 
+Hidráulico. 
+Se da una fue
+
+13. Distancia: 0.4548
+Página: 10
+Fuente: data\documents\Calidad del agua y su distribución en la región sur del acuífero del Valle del Mezquital Hidalgo.pdf
+Texto: México y Zona Tula, Hidalgo”.  
+A partir de la base de datos, se seleccionaron los parámetros que cumplen con los siguientes 
+criterios:  
+ Están contemplados en la NOM-127-SSA1-2021. 
+ Representan un riesgo potencial para la salud según su toxicidad, como es el caso 
+de metales pesados, arsénico, plomo y fluoruro. 
+ Presentaron concentraciones 
+
+14. Distancia: 0.4561
+Página: 2299
+Fuente: data\documents\Estudio hidrogeofísico para determinar la vulnerabilidad intrínseca y la capacidad protectora del acuífero de San Agustín Texcaltitlán, Estado de México.pdf
+Texto: tativos de la conductividad hidráulica (Kv), se empleó el análisis 
+granulométrico utilizando las fórmulas empíricas de Breyer y 
+Sclhlichter para su estimación (Vukovic y Soro, 1992; Odong, 
+2008) y emplearlos en el método AVI.
+Cabe mencionar, que en el área de estudio solo existe un 
+pozo de bombeo que abastece a la comunidad de San Agustín 
+y no
+
+15. Distancia: 0.4627
+Página: 33
+Fuente: data\documents\Evaluación de la viabilidad de los sistemas adaptativos de infiltración hídrica como estrategia para mitigar la sobreexplotación del acuífero Valle de León.pdf
+Texto: someros, tinas ciegas, entre otras.  
+Cabe señalar que, si bien el proceso de elección y diseño no es complejo en 
+comparación con los grandes proyectos hidráulicos, este no será trivial, por lo que 
+será necesario llevar a cabo un análisis de viabilidad para identificar la técnica más 
+adecuada para un determinado sitio, lo que dependerá de las co
+
+=== POSICIÓN DEL FRAGMENTO OBJETIVO ===
+Posición global: 565

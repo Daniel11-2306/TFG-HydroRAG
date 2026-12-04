@@ -9,7 +9,7 @@ from rag.embeddings import crear_embeddings
 load_dotenv()
 
 
-COLLECTION_NAME = "hydrorag_real"
+COLLECTION_NAME = "hydrorag_chunk500"
 
 
 def obtener_conexion():

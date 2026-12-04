@@ -11,6 +11,7 @@ import streamlit as st
 from rag.loader import cargar_documentos
 from rag.splitter import dividir_documentos
 from rag.vectorstore import crear_vectorstore
+from rag.hybrid import buscar_hibrido 
 from rag.generator import generar_respuesta
 
 
@@ -373,13 +374,36 @@ if consultar:
         )
 
     else:
-
         with st.spinner("Buscando información relevante..."):
 
-            documentos_relevantes = vectorstore.similarity_search(
-                pregunta,
-                k=5
-            )
+            from rag.reranker import rerank
+
+            # Buscamos 20 candidatos con el híbrido (que ahora usa la colección de 500)
+            candidatos = buscar_hibrido(pregunta, k_semantico=20, k_final=20)
+            
+            # El Reranker selecciona los 5 mejores para el LLM
+            resultados_finales = rerank(pregunta, candidatos, top_k=5)
+            
+            documentos_relevantes = [doc for doc, _ in resultados_finales]
+
+        
+        st.subheader("Depuración: fragmentos recuperados")
+
+        for i, documento in enumerate(documentos_relevantes, start=1):
+
+            with st.expander(f"Fragmento {i}"):
+
+                st.write(
+                    "Fuente:",
+                    documento.metadata.get("source", "Sin fuente")
+                )
+
+                st.write(
+                    "Página:",
+                     int(documento.metadata.get("page", 0)) + 1 
+                )
+
+                st.write(documento.page_content)
 
         with st.spinner("Generando respuesta..."):
 
@@ -387,6 +411,9 @@ if consultar:
                 pregunta,
                 documentos_relevantes
             )
+
+        st.subheader("Respuesta")
+        st.write(respuesta)
 
 
         # ====================================================
@@ -423,10 +450,7 @@ if consultar:
             start=1
         ):
 
-            pagina = documento.metadata.get(
-                "page",
-                "N/A"
-            )
+            pagina = int(documento.metadata.get("page", 0)) + 1  # <--- CAMBIA ESTO
 
             fuente = documento.metadata.get(
                 "source",
@@ -435,9 +459,8 @@ if consultar:
 
             nombre_fuente = Path(fuente).name
 
-
             with st.expander(
-                f"Fuente {i} · Página {pagina}"
+                f"Fuente {i} · Página {pagina}" # Esto ahora mostrará el número correcto
             ):
 
                 st.markdown(
