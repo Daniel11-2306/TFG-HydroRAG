@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HydroRAG</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div>
+      <h1>HydroRAG</h1>
+      <p>Consulta de documentos hidrogeológicos con respuestas comprobables</p>
+    </div>
+    <p id="estado" class="estado" data-tipo="cargando" role="status">Cargando modelos…</p>
+  </header>
+
+  <div class="rejilla">
+    <aside class="corpus" aria-labelledby="titulo-corpus">
+      <details id="panel-corpus" open>
+        <summary id="titulo-corpus">Documentos indexados</summary>
+        <ol id="documentos"></ol>
+      </details>
+    </aside>
+
+    <main>
+      <form id="formulario">
+        <label for="pregunta">Pregunta sobre los documentos</label>
+        <textarea id="pregunta" rows="3" maxlength="1000"
+          placeholder="¿Cuál es el balance de aguas subterráneas del acuífero del Valle del Mezquital?"></textarea>
+        <div class="acciones">
+          <label class="modelo">Modelo
+            <select id="proveedor"></select>
+          </label>
+          <span class="ayuda">Ctrl + Enter para consultar</span>
+          <button id="consultar" type="submit" disabled>Consultar</button>
+        </div>
+      </form>
+
+      <section id="ejemplos" class="ejemplos" aria-label="Preguntas de ejemplo">
+        <h2>Puedes empezar con una de estas</h2>
+        <button type="button">¿Cuál es el balance de aguas subterráneas del acuífero del Valle del Mezquital?</button>
+        <button type="button">¿Qué tendencia muestra el potencial hidráulico en Mérida y qué periodicidad tienen sus ciclos?</button>
+        <button type="button">¿Qué capacidad protectora tiene el acuífero de San Agustín Texcaltitlán?</button>
+      </section>
+
+      <div id="historial" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

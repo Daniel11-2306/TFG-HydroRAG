@@ -1,10 +1,7 @@
-"""
-Mapeo entre los codigos Dxx del Excel de evaluacion y los
-nombres reales de los PDF indexados en HydroRAG.
+"""Codigos Dxx del Excel de evaluacion -> nombre real de cada PDF."""
+from __future__ import annotations
 
-Fuente: preguntas.xlsx, columna 'Documento' (D01..D11).
-Verificado contra data/documents y langchain_pg_embedding.
-"""
+import unicodedata
 
 MAPEO_DOCUMENTOS = {
     "D01": "Vulnerabilidad_de_acuiferos_frente_al_uso_de_aguas.pdf",
@@ -21,14 +18,6 @@ MAPEO_DOCUMENTOS = {
 }
 
 
-def ruta_completa(codigo: str) -> str:
-    """Devuelve la ruta estilo LangChain (data\\documents\\...)."""
-    return f"data\\documents\\{MAPEO_DOCUMENTOS[codigo]}"
-
-
-def codigo_desde_source(source: str) -> str | None:
-    """Inverso: dado un 'source' de PostgreSQL, devuelve el Dxx."""
-    for codigo, nombre in MAPEO_DOCUMENTOS.items():
-        if source.endswith(nombre):
-            return codigo
-    return None
+def clave(nombre: str) -> str:
+    """Compara nombres sin depender de mayusculas ni de como se codifican los acentos."""
+    return unicodedata.normalize("NFC", nombre).strip().lower()

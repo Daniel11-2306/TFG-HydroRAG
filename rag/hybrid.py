@@ -1,89 +1,44 @@
-from functools import lru_cache
+"""Busqueda hibrida real: BM25 sobre TODO el corpus + busqueda vectorial, fusionadas con RRF."""
+from __future__ import annotations
 
-from sqlalchemy import create_engine, text
-from langchain_core.documents import Document
+import math
+from collections import Counter, defaultdict
 
-from rag.vectorstore import crear_vectorstore, obtener_conexion
-
-
-@lru_cache(maxsize=1)
-def _get_vs():
-    return crear_vectorstore([])
+from rag.texto import tokenizar
 
 
-@lru_cache(maxsize=1)
-def _get_engine():
-    return create_engine(obtener_conexion())
+class BM25:
+    def __init__(self, documentos: list[tuple[str, str]], k1: float = 1.5, b: float = 0.75):
+        self.k1, self.b = k1, b
+        self.ids = [i for i, _ in documentos]
+        self.largos: list[int] = []
+        self.indice: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        for pos, (_, texto) in enumerate(documentos):
+            tokens = tokenizar(texto)
+            self.largos.append(len(tokens))
+            for termino, n in Counter(tokens).items():
+                self.indice[termino].append((pos, n))
+        self.promedio = (sum(self.largos) / len(self.largos)) if self.largos else 1.0
+
+    def buscar(self, consulta: str, k: int) -> list[str]:
+        puntos: dict[int, float] = defaultdict(float)
+        total = len(self.ids)
+        for termino in set(tokenizar(consulta)):
+            apariciones = self.indice.get(termino)
+            if not apariciones:
+                continue
+            idf = math.log(1 + (total - len(apariciones) + 0.5) / (len(apariciones) + 0.5))
+            for pos, n in apariciones:
+                norma = self.k1 * (1 - self.b + self.b * self.largos[pos] / (self.promedio or 1))
+                puntos[pos] += idf * n * (self.k1 + 1) / (n + norma)
+        mejores = sorted(puntos, key=lambda p: (-puntos[p], p))[:k]
+        return [self.ids[p] for p in mejores]
 
 
-def _buscar_semantico(pregunta: str, k: int):
-    return _get_vs().similarity_search_with_score(pregunta, k=k)
-
-
-def _buscar_fts(pregunta: str, k: int):
-    sql = text("""
-        SELECT document, cmetadata,
-               ts_rank_cd(
-                   to_tsvector('spanish', document),
-                   plainto_tsquery('spanish', :q)
-               ) AS rank
-        FROM langchain_pg_embedding
-        WHERE collection_id = (
-            SELECT uuid FROM langchain_pg_collection
-            WHERE name = 'hydrorag_chunk500'
-        )
-        AND to_tsvector('spanish', document) @@ plainto_tsquery('spanish', :q)
-        ORDER BY rank DESC
-        LIMIT :k
-    """)
-    engine = _get_engine()
-    with engine.connect() as conn:
-        rows = conn.execute(sql, {"q": pregunta, "k": k}).fetchall()
-    return [
-        (Document(page_content=r.document, metadata=r.cmetadata), float(r.rank))
-        for r in rows
-    ]
-
-
-def buscar_hibrido(
-    pregunta: str,
-    k_semantico: int = 20,
-    k_final: int = 10,
-    alpha: float = 0.5,
-) -> list:
-    sem = _buscar_semantico(pregunta, k_semantico)
-
-    try:
-        fts = _buscar_fts(pregunta, max(k_semantico, 30))
-    except Exception as e:
-        print(f"[hybrid] FTS fallo ({e}); usando solo semantico")
-        fts = []
-
-    if sem:
-        max_d = max((s for _, s in sem), default=1.0) or 1.0
-        sem_norm = [(d, 1.0 - (s / max_d)) for d, s in sem]
-    else:
-        sem_norm = []
-
-    if fts:
-        max_r = max((r for _, r in fts), default=1.0) or 1.0
-        fts_norm = [(d, r / max_r) for d, r in fts]
-    else:
-        fts_norm = []
-
-    scores, docs = {}, {}
-    for d, s in sem_norm:
-        key = (d.metadata.get("source"), d.metadata.get("page"), d.page_content[:80])
-        scores[key] = alpha * s
-        docs[key] = d
-    for d, s in fts_norm:
-        key = (d.metadata.get("source"), d.metadata.get("page"), d.page_content[:80])
-        scores[key] = scores.get(key, 0.0) + (1 - alpha) * s
-        docs[key] = d
-
-    combinados = sorted(
-        ((docs[k], v) for k, v in scores.items()),
-        key=lambda x: x[1],
-        reverse=True,
-    )
-    return combinados[:k_final]
+def fusion_rrf(listas: list[list[str]], k: int = 60) -> list[str]:
+    """Reciprocal Rank Fusion: combina rankings sin tener que normalizar puntuaciones."""
+    puntos: dict[str, float] = defaultdict(float)
+    for lista in listas:
+        for rango, identificador in enumerate(lista, start=1):
+            puntos[identificador] += 1.0 / (k + rango)
+    return sorted(puntos, key=lambda i: (-puntos[i], i))
