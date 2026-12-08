@@ -62,6 +62,11 @@ class Config:
     k_final: int = field(default_factory=lambda: _int("K_FINAL", 6))
     max_contexto: int = field(default_factory=lambda: _int("MAX_CONTEXTO_CARACTERES", 14000))
     umbral_evidencia: float = field(default_factory=lambda: _float("UMBRAL_EVIDENCIA", 0.01))
+    multiconsulta: bool = field(
+    default_factory=lambda: _bool(
+        "MULTICONSULTA",
+        False
+    ))
 
     # Generacion
     proveedor: str = field(default_factory=lambda: _txt("PROVEEDOR_LLM", "ollama"))
@@ -83,3 +88,14 @@ class Config:
     def nombre_modelo(self, proveedor: str) -> str:
         return {"ollama": self.ollama_modelo, "openai": self.openai_modelo,
                 "deepseek": self.deepseek_modelo}.get(proveedor, "")
+
+
+    #modo adaptativo
+    modo_adaptativo: bool = field(
+    default_factory=lambda: _bool(
+        "MODO_ADAPTATIVO",
+        False
+    ))
+
+
+

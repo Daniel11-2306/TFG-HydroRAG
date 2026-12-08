@@ -17,3 +17,8 @@ __pycache__/
 
 # Archivos temporales
 *.log~$*.xlsx
+
+.venv/
+.venv-ragas/
+.env
+__pycache__/
